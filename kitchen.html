@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>คำเติบ ครัว</title>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="คำเติบ ครัว">
+  <link rel="apple-touch-icon" href="/1.PNG">
+  <style>
+    :root { --primary: #E84A27; --bg: #FFF8F5; --card: #FFFFFF; --text: #1F2937; --muted: #6B7280; --border: #F3E5DE; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Sarabun", sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    header { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: var(--primary); }
+    .brand span.dot { width: 10px; height: 10px; border-radius: 50%; background: #10B981; display: inline-block; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    button { border: none; border-radius: 10px; padding: 9px 14px; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .btn-push { background: var(--primary); color: #fff; }
+    .btn-sound { background: #FEF3C7; color: #92400E; }
+    .btn-refresh { background: #F3F4F6; color: var(--text); }
+    .tabs { display: flex; gap: 8px; padding: 12px 16px; overflow-x: auto; background: #fff; border-bottom: 1px solid var(--border); }
+    .tab { background: #F3F4F6; color: var(--muted); padding: 8px 16px; border-radius: 999px; white-space: nowrap; font-size: 15px; }
+    .tab.active { background: var(--primary); color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; padding: 16px; max-width: 1200px; margin: 0 auto; }
+    .card { background: var(--card); border-radius: 16px; padding: 16px; border: 2px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .card.status-ใหม่ { border-color: var(--primary); }
+    .card.status-กำลังทำ { border-color: #F59E0B; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 800; }
+    .badge.ใหม่ { background: #FEE2E2; color: #DC2626; }
+    .badge.กำลังทำ { background: #FEF3C7; color: #D97706; }
+    .badge.เสร็จแล้ว { background: #D1FAE5; color: #059669; }
+    .order-id { font-size: 18px; font-weight: 800; }
+    .time { font-size: 13px; color: var(--muted); }
+    .cust { background: #F9FAFB; border-radius: 10px; padding: 10px 12px; font-size: 15px; line-height: 1.5; }
+    .cust a { color: var(--primary); text-decoration: none; font-weight: 700; }
+    .items { font-size: 18px; font-weight: 700; line-height: 1.6; padding: 4px 0; }
+    .items div { padding: 4px 0; border-bottom: 1px dashed #E5E7EB; }
+    .items div:last-child { border-bottom: none; }
+    .price-row { display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 700; color: #111827; }
+    .card-btns { display: flex; gap: 8px; }
+    .btn-cook { flex: 1; background: #F59E0B; color: #fff; padding: 12px; font-size: 16px; }
+    .btn-done { flex: 1; background: #10B981; color: #fff; padding: 12px; font-size: 16px; }
+    .empty { grid-column: 1 / -1; text-align: center; padding: 48px 16px; color: var(--muted); font-size: 17px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="dot"></span> คำเติบ ครัว</div>
+    <div class="actions">
+      <button class="btn-push" id="pushBtn" onclick="enablePush()">🔔 เปิดรับแจ้งเตือน</button>
+      <button class="btn-sound" onclick="playChime()">🔊 ทดสอบเสียง</button>
+      <button class="btn-refresh" onclick="fetchOrders(true)">รีเฟรช</button>
+    </div>
+  </header>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" onclick="setTab('ใหม่')">รอทำ (<span id="c-new">0</span>)</button>
+    <button class="tab" onclick="setTab('กำลังทำ')">กำลังทำ (<span id="c-cook">0</span>)</button>
+    <button class="tab" onclick="setTab('เสร็จแล้ว')">เสร็จแล้ว (<span id="c-done">0</span>)</button>
+    <button class="tab" onclick="setTab('ทั้งหมด')">ทั้งหมด (<span id="c-all">0</span>)</button>
+  </div>
+
+  <div class="grid" id="grid">
+    <div class="empty">กำลังโหลดออเดอร์...</div>
+  </div>
+
+  <script>
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbxAqjoHa1UF1-ynW08mR-6f-7Ld7XbQboQBjU8z-HVXtQJnctZCXss4sHpyYtxeuiLu/exec';
+    const VAPID_PUBLIC_KEY = 'BPOtBgE38fL61EuMOTiPAM_Iigb28zfT2po9FMIxU8FNHn42jJSu2CQF6BrtALf7h4KcCBFtV_ebdJJUA3uHS4w';
+
+    let orders = [];
+    let currentTab = 'ใหม่';
+    let seenIds = new Set(JSON.parse(localStorage.getItem('kt_seen') || '[]'));
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = ctx.currentTime;
+        [880, 1174.66].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+          gain.gain.setValueAtTime(0.25, now + idx * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.16 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.16);
+          osc.stop(now + idx * 0.16 + 0.46);
+        });
+      } catch (e) {}
+    }
+
+    function urlBase64ToUint8Array(base64String) {
+      const padding = '='.repeat((4 - base64String.length % 4) % 4);
+      const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+      const rawData = atob(base64);
+      const outputArray = new Uint8Array(rawData.length);
+      for (let i = 0; i < rawData.length; ++i) outputArray[i] = rawData.charCodeAt(i);
+      return outputArray;
+    }
+
+    async function enablePush() {
+      if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+        alert('กรุณากด "แชร์ -> เพิ่มไปยังหน้าจอโฮม" แล้วเปิดจากไอคอนแอปก่อนนะครับ');
+        return;
+      }
+      try {
+        const reg = await navigator.serviceWorker.register('/sw.js');
+        const perm = await Notification.requestPermission();
+        if (perm !== 'granted') {
+          alert('กรุณาอนุญาตการแจ้งเตือนในการตั้งค่า iPad ด้วยนะครับ');
+          return;
+        }
+        const sub = await reg.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+        });
+        await fetch(GAS_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify({ action: 'saveSubscription', subscription: sub })
+        });
+        document.getElementById('pushBtn').textContent = '✅ แจ้งเตือนพร้อมแล้ว';
+        playChime();
+      } catch (err) {
+        alert('เปิดแจ้งเตือนไม่สำเร็จ: ' + err.message);
+      }
+    }
+
+    function setTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab').forEach((el, idx) => {
+        const map = ['ใหม่', 'กำลังทำ', 'เสร็จแล้ว', 'ทั้งหมด'];
+        el.classList.toggle('active', map[idx] === tab);
+      });
+      render();
+    }
+
+    async function updateStatus(orderId, status) {
+      const target = orders.find(o => o.orderId === orderId);
+      if (target) target.status = status;
+      render();
+      try {
+        await fetch(GAS_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify({ action: 'updateStatus', orderId, status })
+        });
+      } catch (e) {}
+    }
+
+    async function fetchOrders(manual = false) {
+      try {
+        const res = await fetch(GAS_URL + '?t=' + Date.now());
+        const data = await res.json();
+        if (!data.ok) return;
+        orders = data.orders || [];
+
+        let hasNew = false;
+        orders.forEach(o => {
+          if (!seenIds.has(o.orderId)) {
+            seenIds.add(o.orderId);
+            if (o.status === 'ใหม่') hasNew = true;
+          }
+        });
+        localStorage.setItem('kt_seen', JSON.stringify(Array.from(seenIds).slice(-100)));
+        if (hasNew && !manual) playChime();
+        render();
+      } catch (e) {}
+    }
+
+    function render() {
+      const counts = { ใหม่: 0, กำลังทำ: 0, เสร็จแล้ว: 0 };
+      orders.forEach(o => { if (counts[o.status] !== undefined) counts[o.status]++; });
+      document.getElementById('c-new').textContent = counts['ใหม่'];
+      document.getElementById('c-cook').textContent = counts['กำลังทำ'];
+      document.getElementById('c-done').textContent = counts['เสร็จแล้ว'];
+      document.getElementById('c-all').textContent = orders.length;
+
+      const list = currentTab === 'ทั้งหมด' ? orders : orders.filter(o => o.status === currentTab);
+      const grid = document.getElementById('grid');
+      if (list.length === 0) {
+        grid.innerHTML = '<div class="empty">ยังไม่มีออเดอร์ในช่องนี้ครับ</div>';
+        return;
+      }
+
+      grid.innerHTML = list.map(o => {
+        const itemLines = String(o.items || '').split(',').map(s => `<div>• ${s.trim()}</div>`).join('');
+        return `
+          <div class="card status-${o.status}">
+            <div>
+              <div class="card-top">
+                <span class="order-id">${o.orderId}</span>
+                <span class="badge ${o.status}">${o.status}</span>
+              </div>
+              <div class="time">${o.time}</div>
+            </div>
+            <div class="cust">
+              <strong>${o.name}</strong> • ${o.zone}<br>
+              ที่อยู่: ${o.address}<br>
+              โทร: <a href="tel:${o.phone}">${o.phone}</a>
+            </div>
+            <div class="items">${itemLines}</div>
+            <div class="price-row">
+              <span>${o.qty} กล่อง (ค่าส่ง ฿${o.deliveryFee})</span>
+              <span>รวม ฿${o.total}</span>
+            </div>
+            <div class="card-btns">
+              ${o.status === 'ใหม่' ? `<button class="btn-cook" onclick="updateStatus('${o.orderId}','กำลังทำ')">เริ่มทำ</button>` : ''}
+              ${o.status !== 'เสร็จแล้ว' ? `<button class="btn-done" onclick="updateStatus('${o.orderId}','เสร็จแล้ว')">เสร็จแล้ว</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').then(reg => {
+        reg.pushManager.getSubscription().then(sub => {
+          if (sub) document.getElementById('pushBtn').textContent = '✅ แจ้งเตือนพร้อมแล้ว';
+        });
+      });
+    }
+
+    fetchOrders(true);
+    setInterval(() => fetchOrders(false), 10000);
+  </script>
+</body>
+</html>
