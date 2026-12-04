@@ -45,7 +45,10 @@ main{max-width:640px;margin:0 auto;padding:12px 14px}
 .tot{display:flex;justify-content:space-between;padding:4px 0;color:var(--mute);font-size:14px}
 .tot.big{color:var(--ink);font-size:19px;font-weight:700;padding-top:8px;border-top:1px dashed var(--line);margin-top:4px}
 .mute{color:var(--mute);font-size:13px}
-.upsell{display:flex;gap:8px;overflow-x:auto;padding-top:6px}.upsell button{white-space:nowrap;font-size:13px;background:var(--chip);border-radius:99px;padding:6px 12px}
+.upsell-box{margin-top:8px;padding:10px;background:var(--bg);border:1px dashed var(--acc);border-radius:12px}
+.upsell{display:flex;gap:8px;overflow-x:auto;padding-top:8px;scrollbar-width:none}.upsell::-webkit-scrollbar{display:none}
+.upsell button{white-space:nowrap;font-size:13px;font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 12px;display:flex;align-items:center;gap:4px}
+.upsell button b{color:var(--acc)}
 button.pri{width:100%;padding:13px;background:var(--acc);color:var(--ai);border:0;border-radius:12px;font-weight:700;font-size:15px}
 .msg{white-space:pre-wrap;font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;word-break:break-word}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:30}@media(min-width:540px){.modal{align-items:center;padding:16px}}
@@ -67,18 +70,23 @@ const CFG={
   qr:'00020101021130810016A00000067701011201150107537000882050219TX120950WV1115450310315ITTHIPOLKHUIEKA53037645802TH6208070400006304B61F',
   menu:[
     {id:1,name:'กะเพราหมูสับ',cat:'กะเพรา',price:69,opts:'ไข่ดาว:10',spice:1,badge:'',icon:'🌶️',img:'1.PNG'},
-    {id:2,name:'กะเพราไก่กรอบ',cat:'กะเพรา',price:69,opts:'ไข่ดาว:10',spice:1,badge:'',icon:'🍗',img:''},
+    {id:2,name:'กะเพราไก่กรอบ',cat:'กะเพรา',price:69,opts:'ไข่ดาว:10',spice:1,badge:'',icon:'🍗',img:'2.jpg'},
     {id:3,name:'กะเพรากุ้ง',cat:'กะเพรา',price:69,opts:'ไข่ดาว:10',spice:1,badge:'',icon:'🦐',img:''},
-    {id:4,name:'กะเพรากุ้งหมูสับ',cat:'กะเพรา',price:79,opts:'ไข่ดาว:10',spice:1,badge:'🔥 ขายดี',icon:'🍤',img:''},
-    {id:5,name:'ข้าวไก่ทอดซอสเทอริยากิ (ซอสใหม่)',cat:'ไก่',price:69,opts:'ไข่ดาว:10',spice:0,badge:'🆕 ใหม่',icon:'🍗',img:''},
+    {id:4,name:'กะเพรากุ้งหมูสับ',cat:'กะเพรา',price:79,opts:'ไข่ดาว:10',spice:1,badge:'',icon:'🍤',img:'4.jpg'},
+    {id:5,name:'ข้าวไก่ทอดซอสเทอริยากิ (ซอสใหม่)',cat:'ไก่',price:69,opts:'ไข่ดาว:10',spice:0,badge:'🆕 ใหม่',icon:'🍗',img:'5.jpg'},
     {id:6,name:'ข้าวยำไก่แซ่บ',cat:'ไก่',price:69,opts:'ไข่ดาว:10',spice:1,badge:'',icon:'🥗',img:'6.PNG'},
     {id:7,name:'ข้าวไก่กรอบ',cat:'ไก่',price:59,opts:'ไข่ดาว:10',spice:0,badge:'',icon:'🍗',img:''},
-    {id:8,name:'ข้าวไข่เจียว',cat:'เมนูไข่',price:45,opts:'หมูสับ:10,กุ้ง:10,กุนเชียง:10,ปูอัด:10,ไส้กรอก:10',spice:0,badge:'',icon:'🥚',img:''},
+    {id:8,name:'ข้าวไข่เจียว',cat:'เมนูไข่',price:45,opts:'หมูสับ:10,กุ้ง:10,กุนเชียง:10,ปูอัด:10,ไส้กรอก:10',spice:0,badge:'',icon:'🥚',img:'8.jpg'},
     {id:9,name:'กะเพราหมูชิ้น',cat:'กะเพรา',price:69,opts:'ไข่ดาว:10',spice:1,badge:'',icon:'🥓',img:''},
     {id:10,name:'กะเพรากุ้งหมูชิ้น',cat:'กะเพรา',price:79,opts:'ไข่ดาว:10',spice:1,badge:'',icon:'🍤',img:''},
-    {id:11,name:'หมูทอดกระเทียม',cat:'หมู',price:69,opts:'ไข่ดาว:10',spice:0,badge:'',icon:'🍖',img:''}
+    {id:11,name:'หมูทอดกระเทียม',cat:'หมู',price:69,opts:'ไข่ดาว:10',spice:0,badge:'',icon:'🍖',img:'11.jpg'}
   ],
-  zones:[['Dcondo Vivid',0,['dcondo','vivid','ดีคอนโด','วิวิด','วีวิด']],['Hype',0,['hype','ไฮป์','ไฮพ์']],['ฝั่งตรงข้าม ม.',10,['ฝั่งตรงข้าม','ตรงข้ามม']],['Kave Condo',10,['kave','เคฟ','คาฟ']],['Attitude',10,['attitude','แอททิจูด','แอตติจูด']],['ฝั่งพลัม',10,['พลัม','plum','ฝั่งพลัม']],['ซอยรังสิตภิรมย์',10,['รังสิตภิรมย์','ภิรมย์','ซอยรังสิต','rangsitphirom']]]
+  upsell:[
+    {id:99,icon:'🍳',label:'ไข่ดาว (เพิ่มแยก)',name:'ไข่ดาว (เพิ่มแยก)',price:10},
+    {id:98,icon:'🍚',label:'ข้าวสวยเพิ่ม',name:'ข้าวสวยเพิ่ม',price:10},
+    {id:97,icon:'🍗',label:'ไก่กรอบทานเล่น',name:'ไก่กรอบทานเล่น',price:49}
+  ],
+  zones:[['Dcondo Vivid',0,['dcondo','vivid','ดีคอนโด','วิวิด','วีวิด']],['Hype',0,['hype','ไฮป์','ไฮพ์']],['ฝั่งตรงข้าม ม.',10,['ฝั่งตรงข้าม','ตรงข้ามม']],['ซอย Kave',10,['ซอยkave','ซอยเคฟ','ซอยคาฟ']],['Kave Condo',10,['kave','เคฟ','คาฟ']],['Attitude',10,['attitude','แอททิจูด','แอตติจูด']],['ฝั่งพลัม',10,['พลัม','plum','ฝั่งพลัม']],['ซอยรังสิตภิรมย์',10,['รังสิตภิรมย์','ภิรมย์','ซอยรังสิต','rangsitphirom']]]
 };
 const SPICES=['ไม่เผ็ด','เผ็ดน้อย','เผ็ดปกติ','เผ็ดมาก'];
 const optsOf=o=>(o||'').split(',').filter(Boolean).map(x=>{const[a,b]=x.split(':');return[a.trim(),+b||0]});
@@ -110,7 +118,7 @@ function vMenuOnly(){const c=st,list=CFG.menu.filter(m=>(c.cat==='ทั้ง�
 function renderGrid(list){
   if(!list.length)return`<div class="panel" style="text-align:center;padding:30px">ไม่พบเมนูที่ค้นหา</div>`;
   return`<div class="grid">${list.map(m=>`<div class="card ${m.sold?'sold':''}" onclick="${m.sold?'toast(\'เมนูนี้หมดชั่วคราวครับ\')':`pick(${m.id})`}">
-    <div class="thumb">${m.img?`<img src="${esc(m.img)}" alt="${esc(m.name)}" loading="lazy">`:`<span class="ph">${m.icon||'🍛'}</span>`}${m.badge?`<span class="badge ${m.badge.includes('ใหม่')?'new':'hot'}">${esc(m.badge)}</span>`:''}${m.sold?`<span class="badge sold">หมด</span>`:''}</div>
+    <div class="thumb">${m.img?`<img src="${esc(m.img)}" alt="${esc(m.name)}" loading="lazy" data-i="${m.icon||'🍛'}" onerror="this.outerHTML='<span class=ph>'+this.dataset.i+'</span>'">`:`<span class="ph">${m.icon||'🍛'}</span>`}${m.badge?`<span class="badge ${m.badge.includes('ใหม่')?'new':'hot'}">${esc(m.badge)}</span>`:''}${m.sold?`<span class="badge sold">หมด</span>`:''}</div>
     <div class="cbody"><div class="cname">${esc(m.name)}</div><div class="cfoot"><span class="price">${fmt(m.price)}</span>${m.sold?'':'<button class="add-mini" type="button">+</button>'}</div></div>
   </div>`).join('')}</div>`;
 }
@@ -130,15 +138,16 @@ function confirmPick(){
   if(f)f.qty+=p.qty;else st.cart.push({k,id:m.id,name:m.name,price:m.price+(p.ex?10:0)+sel.reduce((s,x)=>s+x[1],0),qty:p.qty,opts:names,note});
   modal('');render();
 }
-function addEgg(){const k='upsell-egg',f=st.cart.find(l=>l.k===k);if(f)f.qty++;else st.cart.push({k,id:99,name:'ไข่ดาว (เพิ่มแยก)',price:10,qty:1,opts:[],note:''});render()}
+function addUp(i){const u=CFG.upsell[i],k='up-'+u.id,f=st.cart.find(l=>l.k===k);if(f)f.qty++;else st.cart.push({k,id:u.id,name:u.name,price:u.price,qty:1,opts:[],note:''});toast('เพิ่ม '+u.name+' แล้ว');render()}
 function chg(i,d){st.cart[i].qty+=d;if(st.cart[i].qty<=0)st.cart.splice(i,1);if(!st.cart.length)st.step='menu';render()}
 function vPay(){
   const c=st,sub=sum(c.cart),f=fee(),t=sub+f;let qr='';try{qr=qrURL(t)}catch(e){}
-  const freeHint=rawFee()&&sub<CFG.freeMin?`<div class="promo-bar" style="margin-top:8px;margin-bottom:0"><span>สั่งเพิ่มอีก ${fmt(CFG.freeMin-sub)} เพื่อรับสิทธิ์ส่งฟรี!</span></div>`:(rawFee()&&sub>=CFG.freeMin?`<div class="promo-bar" style="margin-top:8px;margin-bottom:0;background:#ecfdf5;color:#059669;border-color:rgba(5,150,105,.25)"><span>🎉 ยอดครบ ${fmt(CFG.freeMin)} ได้รับสิทธิ์ส่งฟรี!</span></div>`:'');
+  const upTitle=rawFee()&&sub<CFG.freeMin?`🔥 สั่งเพิ่มอีก ${fmt(CFG.freeMin-sub)} ส่งฟรี! กดเพิ่มได้เลย:`:`✨ รับอะไรเพิ่มไหมครับ?`;
+  const freeOk=rawFee()&&sub>=CFG.freeMin?`<div class="promo-bar" style="margin-top:8px;margin-bottom:0;background:#ecfdf5;color:#059669;border-color:rgba(5,150,105,.25)"><span>🎉 ยอดครบ ${fmt(CFG.freeMin)} ได้รับสิทธิ์ส่งฟรี!</span></div>`:'';
   $('#app').innerHTML=`<div style="margin-bottom:10px"><button onclick="st.step='menu';render()">← กลับไปเลือกเมนู</button></div>
   <div class="panel"><b>สรุปออเดอร์ · เดลิเวอรี</b>${c.cart.map((l,i)=>`<div class="row"><div><b>${esc(l.name)}</b><div class="mute">${esc([l.opts.join(', '),l.note].filter(Boolean).join(' · '))}</div>${fmt(l.price)}</div><div class="q"><button onclick="chg(${i},-1)">−</button><b>${l.qty}</b><button onclick="chg(${i},1)">+</button></div></div>`).join('')}
-  <div style="padding-top:8px;border-top:1px dashed var(--line)"><span class="mute">รับเพิ่มไหม?</span><div class="upsell"><button onclick="addEgg()">+ 🍳 ไข่ดาว (฿10)</button></div></div>
-  ${f?`<div class="tot"><span>ค่าส่ง (${esc(c.cu.z)})</span><span>${fmt(f)}</span></div>`:(rawFee()?`<div class="tot"><span>ค่าส่ง (${esc(c.cu.z)})</span><span style="color:#059669">ฟรี (ครบ ${fmt(CFG.freeMin)})</span></div>`:'')}<div class="tot big"><span>ยอดชำระทั้งหมด</span><span>${fmt(t)}</span></div>${freeHint}</div>
+  <div class="upsell-box"><div style="font-size:13px;font-weight:700;color:var(--acc)">${upTitle}</div><div class="upsell">${CFG.upsell.map((u,i)=>`<button onclick="addUp(${i})">+ ${u.icon} ${esc(u.label)} <b>${fmt(u.price)}</b></button>`).join('')}</div></div>
+  ${f?`<div class="tot" style="margin-top:8px"><span>ค่าส่ง (${esc(c.cu.z)})</span><span>${fmt(f)}</span></div>`:(rawFee()?`<div class="tot" style="margin-top:8px"><span>ค่าส่ง (${esc(c.cu.z)})</span><span style="color:#059669">ฟรี (ครบ ${fmt(CFG.freeMin)})</span></div>`:'')}<div class="tot big"><span>ยอดชำระทั้งหมด</span><span>${fmt(t)}</span></div>${freeOk}</div>
   <div class="panel" style="display:grid;gap:8px"><b>ข้อมูลจัดส่ง</b><input placeholder="ชื่อผู้รับ" value="${esc(c.cu.n)}" oninput="st.cu.n=this.value;saveCu()"><input placeholder="เบอร์โทร" inputmode="tel" value="${esc(c.cu.p)}" oninput="st.cu.p=this.value;saveCu()"><input id="adr" placeholder="ที่อยู่ เช่น Hype ตึก A ห้อง 101" value="${esc(c.cu.a)}" oninput="addrIn(this)"><select onchange="st.cu.z=this.value;st.cu.az=0;saveCu();render()"><option value="">เลือกพื้นที่จัดส่ง</option>${CFG.zones.map(z=>`<option value="${esc(z[0])}" ${c.cu.z===z[0]?'selected':''}>${esc(z[0])} (${z[1]?'+'+z[1]+' บาท':'ส่งฟรี'})</option>`).join('')}</select><div class="mute">${c.cu.z?`พื้นที่: ${esc(c.cu.z)} — ${f?'ค่าส่ง +'+f+' บาท':'ส่งฟรี'}${c.cu.az?' (ตรวจจากที่อยู่)':''}`:'พิมพ์ชื่อคอนโดในที่อยู่ ระบบจะคิดค่าส่งให้อัตโนมัติ'}</div></div>
   <div class="panel" style="text-align:center"><b>สแกนจ่ายผ่านแอปธนาคาร (PromptPay)</b><br><img alt="QR ชำระเงิน" src="${qr}" style="width:220px;max-width:100%;margin:8px 0;border-radius:10px;image-rendering:pixelated"><div style="font-size:18px;font-weight:700;color:var(--acc)">${fmt(t)}</div><div class="mute">ชำระเงินเรียบร้อยแล้ว กดปุ่มด้านล่างเพื่อส่งออเดอร์</div></div>
   <button class="pri" onclick="submit()">ฉันชำระเงินแล้ว — ส่งออเดอร์ให้ร้าน</button>`;
