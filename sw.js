@@ -1,3 +1,6 @@
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+
 self.addEventListener('push', (event) => {
   let data = { title: 'คำเติบ ครัว • ออเดอร์ใหม่', body: 'มีออเดอร์ใหม่เข้าครับ', url: '/kitchen.html' };
   try {
