@@ -34,7 +34,7 @@
     .badge.กำลังทำ { background: #FEF3C7; color: #D97706; }
     .badge.เสร็จแล้ว { background: #D1FAE5; color: #059669; }
     .order-id { font-size: 18px; font-weight: 800; }
-    .time { font-size: 13px; color: var(--muted); }
+    .time { font-size: 13px; color: var(--muted); margin-top: 2px; }
     .cust { background: #F9FAFB; border-radius: 10px; padding: 10px 12px; font-size: 15px; line-height: 1.5; }
     .cust a { color: var(--primary); text-decoration: none; font-weight: 700; }
     .items { font-size: 18px; font-weight: 700; line-height: 1.6; padding: 4px 0; }
@@ -104,6 +104,20 @@
       return outputArray;
     }
 
+    function formatTime(t) {
+      if (!t) return '';
+      const clean = String(t).replace(/\s*\(.*?\)/g, '').trim();
+      const d = new Date(clean);
+      if (!isNaN(d.getTime())) {
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const hh = String(d.getHours()).padStart(2, '0');
+        const min = String(d.getMinutes()).padStart(2, '0');
+        return `${dd}/${mm} • ${hh}:${min}`;
+      }
+      return clean;
+    }
+
     async function enablePush() {
       if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
         alert('กรุณากด "แชร์ -> เพิ่มไปยังหน้าจอโฮม" แล้วเปิดจากไอคอนแอปก่อนนะครับ');
@@ -161,7 +175,17 @@
         const res = await fetch(GAS_URL + '?t=' + Date.now());
         const data = await res.json();
         if (!data.ok) return;
-        orders = data.orders || [];
+
+        const now = new Date();
+        orders = (data.orders || []).filter(o => {
+          const raw = String(o.time || '').replace(/\s*\(.*?\)/g, '').trim();
+          const d = new Date(raw);
+          if (!isNaN(d.getTime())) {
+            return d.getDate() === now.getDate() && d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+          }
+          const todayPrefix = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}`;
+          return raw.startsWith(todayPrefix);
+        });
 
         let hasNew = false;
         orders.forEach(o => {
@@ -200,7 +224,7 @@
                 <span class="order-id">${o.orderId}</span>
                 <span class="badge ${o.status}">${o.status}</span>
               </div>
-              <div class="time">${o.time}</div>
+              <div class="time">${formatTime(o.time)}</div>
             </div>
             <div class="cust">
               <strong>${o.name}</strong> • ${o.zone}<br>
