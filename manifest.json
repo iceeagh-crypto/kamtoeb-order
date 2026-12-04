@@ -1,0 +1,17 @@
+{
+  "name": "คำเติบ ครัว",
+  "short_name": "คำเติบ ครัว",
+  "start_url": "/kitchen.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFF8F5",
+  "theme_color": "#E84A27",
+  "icons": [
+    {
+      "src": "/1.PNG",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
