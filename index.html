@@ -16,29 +16,43 @@ button{cursor:pointer;border:1px solid var(--line);background:var(--card);border
 button:active{transform:scale(.97)}
 input,select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;outline:none}
 input:focus,select:focus{border-color:var(--acc)}
-.hdr{position:sticky;top:0;z-index:15;background:var(--card);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px}
+.hdr{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px}
 .hdr-in{max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .brand{display:flex;align-items:center;gap:8px}.brand h1{font-size:18px;margin:0}
 .tag{font-size:11px;font-weight:600;background:var(--acc-soft);color:var(--acc);padding:3px 8px;border-radius:99px}
 .icon-btn{width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:99px;font-size:16px}
-main{max-width:640px;margin:0 auto;padding:12px 14px}
+main{max-width:640px;margin:0 auto;padding:10px 14px}
 .promo-bar{background:var(--acc-soft);color:var(--acc);border:1px solid rgba(217,38,56,.2);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.hl-card{background:linear-gradient(135deg,var(--acc-soft),var(--card));border:2px solid var(--acc);border-radius:14px;padding:12px 14px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 4px 14px rgba(217,38,56,.14);cursor:pointer}
+.sticky-cats{position:sticky;top:calc(57px + env(safe-area-inset-top,0px));z-index:14;background:var(--bg);padding:6px 0 8px;margin-bottom:6px}
+.cats{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.cats button{border-radius:99px;padding:7px 13px;font-size:13px;font-weight:600;white-space:nowrap}.cats button.on{background:var(--acc);color:var(--ai);border-color:var(--acc)}
+.search-box{position:relative;margin-bottom:8px}.search-box input{padding:9px 12px 9px 36px;border-radius:99px;font-size:14px}.search-box span{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:14px;pointer-events:none}
+.hl-card{background:linear-gradient(135deg,var(--acc-soft),var(--card));border:2px solid var(--acc);border-radius:14px;padding:12px 14px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 4px 14px rgba(217,38,56,.14);cursor:pointer}
 .hl-tag{display:inline-block;background:var(--acc);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;margin-bottom:4px}
 .hl-btn{background:var(--acc);color:#fff;border:0;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:700;white-space:nowrap}
-.search-box{position:relative;margin-bottom:10px}.search-box input{padding-left:36px;border-radius:99px}.search-box span{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:14px;pointer-events:none}
-.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
-.cats button{border-radius:99px;padding:7px 14px;font-size:13px;font-weight:600;white-space:nowrap}.cats button.on{background:var(--acc);color:var(--ai);border-color:var(--acc)}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:540px){.grid{grid-template-columns:repeat(3,1fr)}}
+.sec-hd{font-size:16px;font-weight:700;margin:14px 0 8px;display:flex;align-items:center;justify-content:space-between}
+.sec-hd span.sub{font-size:12px;font-weight:500;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;cursor:pointer;position:relative}
 .card.sold{opacity:.55}.thumb{aspect-ratio:1/1;background:var(--chip);position:relative;overflow:hidden;display:grid;place-items:center}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}.thumb .ph{font-size:44px}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}.thumb .ph{font-size:40px}
 .badge{position:absolute;top:8px;left:8px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:rgba(24,24,27,.82);color:#fff}
 .badge.hot{background:var(--acc)}.badge.new{background:#059669}.badge.sold{left:auto;right:8px;background:#52525b}
 .cbody{padding:10px;display:flex;flex-direction:column;flex:1;justify-content:space-between;gap:6px}
 .cname{font-weight:600;font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cfoot{display:flex;align-items:center;justify-content:space-between;margin-top:2px}.price{font-weight:700;font-size:15px;color:var(--acc)}
-.add-mini{width:30px;height:30px;padding:0;border-radius:99px;background:var(--acc);color:var(--ai);border:0;font-size:18px;font-weight:700;display:grid;place-items:center}
+.add-mini{width:30px;height:30px;padding:0;border-radius:99px;background:var(--acc);color:var(--ai);border:0;font-size:18px;font-weight:700;display:grid;place-items:center;flex-shrink:0}
+.list-wrap{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.lrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;border-bottom:1px solid var(--line);cursor:pointer}.lrow:last-child{border:0}
+.lrow:active{background:var(--chip)}
+.linfo{flex:1;min-width:0}
+.lbadge{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px;background:#059669;color:#fff;margin-bottom:3px}
+.lbadge.hot{background:var(--acc)}
+.lname{font-weight:600;font-size:15px;line-height:1.3}
+.ldesc{font-size:12px;color:var(--mute);margin-top:2px}
+.lright{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.lthumb{width:56px;height:56px;border-radius:10px;background:var(--chip);overflow:hidden;display:grid;place-items:center;font-size:24px}
+.lthumb img{width:100%;height:100%;object-fit:cover;display:block}
 .bar-wrap{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:0 14px;z-index:18;pointer-events:none}
 .bar{max-width:612px;margin:0 auto;pointer-events:auto;background:var(--acc);color:var(--ai);border-radius:14px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 8px 24px rgba(217,38,56,.35);cursor:pointer;font-weight:700}
 .bar-cnt{background:rgba(255,255,255,.22);padding:2px 9px;border-radius:99px;font-size:13px}
@@ -72,25 +86,20 @@ const CFG={
   hook:'https://script.google.com/macros/s/AKfycbxAqjoHa1UF1-ynW08mR-6f-7Ld7XbQboQBjU8z-HVXtQJnctZCXss4sHpyYtxeuiLu/exec',
   qr:'00020101021130810016A00000067701011201150107537000882050219TX120950WV1115450310315ITTHIPOLKHUIEKA53037645802TH6208070400006304B61F',
   menu:[
-    {id:97,name:'ไก่กรอบทานเล่น (เลือกซอสได้)',cat:'ทานเล่น',price:49,opts:'',spice:0,sauces:1,noExtra:1,badge:'🔥 ฮิต · 6 ซอส',icon:'🍗',img:''},
-    {id:12,name:'ข้าวไก่กรอบราดซอสซาวครีม',cat:'ไก่',price:69,opts:'ไข่ดาว:10',spice:0,badge:'🆕 ใหม่',icon:'🍗',img:''},
-    {id:13,name:'ข้าวไก่กรอบราดซอสดิปชีส',cat:'ไก่',price:69,opts:'ไข่ดาว:10',spice:0,badge:'🆕 ใหม่',icon:'🧀',img:''},
-    {id:14,name:'ข้าวไก่กรอบราดซอสเชดด้าชีส',cat:'ไก่',price:69,opts:'ไข่ดาว:10',spice:0,badge:'🆕 ใหม่',icon:'🧀',img:''},
-    {id:15,name:'ข้าวไก่กรอบราดซอสสไปซี่และชีส',cat:'ไก่',price:69,opts:'ไข่ดาว:10',spice:1,badge:'🆕 ใหม่',icon:'🌶️',img:''},
-    {id:16,name:'ข้าวไก่กรอบราดซอสเกาหลี',cat:'ไก่',price:69,opts:'ไข่ดาว:10',spice:1,badge:'🆕 ใหม่',icon:'🍗',img:''},
-    {id:17,name:'ข้าวไก่กรอบราดซอสบาร์บีคิววินเทจสโมคเฮ้าส์',cat:'ไก่',price:69,opts:'ไข่ดาว:10',spice:0,badge:'🆕 ใหม่',icon:'🍗',img:''},
-    {id:18,name:'ข้าวกะเพรากุ้งไก่กรอบ',cat:'กะเพรา',price:79,opts:'ไข่ดาว:10',spice:1,badge:'🆕 ใหม่',icon:'🍤',img:''},
-    {id:1,name:'กะเพราหมูสับ',cat:'กะเพรา',price:69,opts:'ไข่ดาว:10',spice:1,badge:'',icon:'🌶️',img:'1.PNG'},
-    {id:2,name:'กะเพราไก่กรอบ',cat:'กะเพรา',price:69,opts:'ไข่ดาว:10',spice:1,badge:'',icon:'🍗',img:'IMG_6512.png'},
-    {id:3,name:'กะเพรากุ้ง',cat:'กะเพรา',price:69,opts:'ไข่ดาว:10',spice:1,badge:'',icon:'🦐',img:''},
-    {id:4,name:'กะเพรากุ้งหมูสับ',cat:'กะเพรา',price:79,opts:'ไข่ดาว:10',spice:1,badge:'',icon:'🍤',img:'IMG_6640.png'},
-    {id:5,name:'ข้าวไก่ทอดซอสเทอริยากิ (ซอสใหม่)',cat:'ไก่',price:69,opts:'ไข่ดาว:10',spice:0,badge:'🆕 ใหม่',icon:'🍗',img:'IMG_6515.png'},
-    {id:6,name:'ข้าวยำไก่แซ่บ',cat:'ไก่',price:69,opts:'ไข่ดาว:10',spice:1,badge:'',icon:'🥗',img:'6.PNG'},
-    {id:7,name:'ข้าวไก่กรอบ',cat:'ไก่',price:59,opts:'ไข่ดาว:10',spice:0,badge:'',icon:'🍗',img:''},
-    {id:8,name:'ข้าวไข่เจียว (หมูสับฟรี!)',cat:'เมนูไข่',price:45,opts:'กุ้ง:10,กุนเชียง:10,ปูอัด:10,ไส้กรอก:10',spice:0,badge:'',icon:'🥚',img:'IMG_6680.png'},
-    {id:9,name:'กะเพราหมูชิ้น',cat:'กะเพรา',price:69,opts:'ไข่ดาว:10',spice:1,badge:'',icon:'🥓',img:''},
-    {id:10,name:'กะเพรากุ้งหมูชิ้น',cat:'กะเพรา',price:79,opts:'ไข่ดาว:10',spice:1,badge:'',icon:'🍤',img:''},
-    {id:11,name:'หมูทอดกระเทียม',cat:'หมู',price:69,opts:'ไข่ดาว:10',spice:0,badge:'',icon:'🍖',img:'IMG_6655.png'}
+    {id:1,name:'กะเพราหมูสับ',cat:'🌶️ กะเพรา/หมู',price:69,opts:'ไข่ดาว:10',spice:1,hot:1,badge:'🔥 ขายดี',icon:'🌶️',img:'1.PNG',desc:'ผัดแห้งหอมใบกะเพราแท้'},
+    {id:2,name:'กะเพราไก่กรอบ',cat:'🌶️ กะเพรา/หมู',price:69,opts:'ไข่ดาว:10',spice:1,hot:1,badge:'🔥 ขายดี',icon:'🍗',img:'IMG_6512.png',desc:'ไก่กรอบคลุกซอสกะเพราจัดจ้าน'},
+    {id:4,name:'กะเพรากุ้งหมูสับ',cat:'🌶️ กะเพรา/หมู',price:79,opts:'ไข่ดาว:10',spice:1,hot:1,badge:'🔥 ขายดี',icon:'🍤',img:'IMG_6640.png',desc:'กุ้งสดคู่หมูสับเต็มคำ'},
+    {id:6,name:'ข้าวยำไก่แซ่บ',cat:'🍗 ไก่/ซอส',price:69,opts:'ไข่ดาว:10',spice:1,hot:1,badge:'🔥 ขายดี',icon:'🥗',img:'6.PNG',desc:'แซ่บจี๊ด ข้าวคั่วหอม ๆ'},
+    {id:12,name:'ข้าวไก่กรอบราดซอส (เลือกได้ 6 รสชาติ)',cat:'🍗 ไก่/ซอส',price:69,opts:'ไข่ดาว:10',spice:0,sauces:1,badge:'🆕 ใหม่',icon:'🍗',img:'',desc:'ซาวครีม · ดิปชีส · เชดด้า · สไปซี่ชีส · เกาหลี · บาร์บีคิว'},
+    {id:5,name:'ข้าวไก่ทอดซอสเทอริยากิ',cat:'🍗 ไก่/ซอส',price:69,opts:'ไข่ดาว:10',spice:0,badge:'🆕 ใหม่',icon:'🍗',img:'IMG_6515.png',desc:'ซอสเทอริยากิเข้มข้นกลมกล่อม'},
+    {id:7,name:'ข้าวไก่กรอบ',cat:'🍗 ไก่/ซอส',price:59,opts:'ไข่ดาว:10',spice:0,badge:'',icon:'🍗',img:'',desc:'ไก่ทอดกรอบนอกนุ่มใน'},
+    {id:18,name:'ข้าวกะเพรากุ้งไก่กรอบ',cat:'🌶️ กะเพรา/หมู',price:79,opts:'ไข่ดาว:10',spice:1,badge:'🆕 ใหม่',icon:'🍤',img:'',desc:'จัดเต็มทั้งกุ้งและไก่กรอบ'},
+    {id:3,name:'กะเพรากุ้ง',cat:'🌶️ กะเพรา/หมู',price:69,opts:'ไข่ดาว:10',spice:1,badge:'',icon:'🦐',img:'',desc:''},
+    {id:9,name:'กะเพราหมูชิ้น',cat:'🌶️ กะเพรา/หมู',price:69,opts:'ไข่ดาว:10',spice:1,badge:'',icon:'🥓',img:'',desc:''},
+    {id:10,name:'กะเพรากุ้งหมูชิ้น',cat:'🌶️ กะเพรา/หมู',price:79,opts:'ไข่ดาว:10',spice:1,badge:'',icon:'🍤',img:'',desc:''},
+    {id:11,name:'หมูทอดกระเทียม',cat:'🌶️ กะเพรา/หมู',price:69,opts:'ไข่ดาว:10',spice:0,badge:'',icon:'🍖',img:'IMG_6655.png',desc:'หมูนุ่มกระเทียมเจียวหอม ๆ'},
+    {id:8,name:'ข้าวไข่เจียว (หมูสับฟรี!)',cat:'🥚 ไข่/ทานเล่น',price:45,opts:'กุ้ง:10,กุนเชียง:10,ปูอัด:10,ไส้กรอก:10',spice:0,badge:'',icon:'🥚',img:'IMG_6680.png',desc:'แถมหมูสับฟรี เลือกท็อปปิ้งเพิ่มได้'},
+    {id:97,name:'ไก่กรอบทานเล่น (เลือกซอสได้)',cat:'🥚 ไข่/ทานเล่น',price:49,opts:'',spice:0,sauces:1,noExtra:1,badge:'🔥 ฮิต · 6 ซอส',icon:'🍗',img:'',desc:'เลือกไม่ราดซอส หรือซอส 6 รสชาติ'}
   ],
   upsell:[
     {id:99,icon:'🍳',label:'ไข่ดาว (เพิ่มแยก)',name:'ไข่ดาว (เพิ่มแยก)',price:10},
@@ -100,7 +109,9 @@ const CFG={
   zones:[['Dcondo Vivid',0,['dcondo','vivid','ดีคอนโด','วิวิด','วีวิด']],['Hype',0,['hype','ไฮป์','ไฮพ์']],['ฝั่งตรงข้าม ม.',10,['ฝั่งตรงข้าม','ตรงข้ามม']],['ซอย Kave',10,['ซอยkave','ซอยเคฟ','ซอยคาฟ']],['Kave Condo',10,['kave','เคฟ','คาฟ']],['Attitude',10,['attitude','แอททิจูด','แอตติจูด']],['ฝั่งพลัม',10,['พลัม','plum','ฝั่งพลัม']],['ซอยรังสิตภิรมย์',10,['รังสิตภิรมย์','ภิรมย์','ซอยรังสิต','rangsitphirom']],['Dobedo',10,['dobedo','ดูบีดู','โดบีโด','โดเบโด']]]
 };
 const SPICES=['ไม่เผ็ด','เผ็ดน้อย','เผ็ดปกติ','เผ็ดมาก'];
-const SAUCES=['ไม่ราดซอส','ซอสซาวครีม','ซอสดิปชีส','ซอสเชดด้าชีส','ซอสสไปซี่และชีส','ซอสเกาหลี','ซอสบาร์บีคิววินเทจสโมคเฮ้าส์'];
+const SAUCES_RICE=['ซอสซาวครีม','ซอสดิปชีส','ซอสเชดด้าชีส','ซอสสไปซี่และชีส','ซอสเกาหลี','ซอสบาร์บีคิววินเทจสโมคเฮ้าส์'];
+const SAUCES_SNACK=['ไม่ราดซอส',...SAUCES_RICE];
+const CATS=['ทั้งหมด','🔥 ขายดี','🌶️ กะเพรา/หมู','🍗 ไก่/ซอส','🥚 ไข่/ทานเล่น'];
 const optsOf=o=>(o||'').split(',').filter(Boolean).map(x=>{const[a,b]=x.split(':');return[a.trim(),+b||0]});
 const zf=z=>{const x=CFG.zones.find(q=>q[0]===z);return x?x[1]:0};
 const norm=s=>String(s).toLowerCase().replace(/[\s.\-_/]+/g,''),detect=a=>{const n=norm(a),z=CFG.zones.find(z=>(z[2]||[]).some(k=>n.includes(norm(k))));return z?z[0]:''};
@@ -118,29 +129,56 @@ const qrURL=a=>{const q=qrcode(0,'M');q.addData(payQR(a));q.make();return q.crea
 function addrIn(e){const v=e.value,c=st.cu;c.a=v;saveCu();const d=detect(v);if(d&&d!==c.z){c.z=d;c.az=1;saveCu()}else if(!d&&c.az){c.z='';c.az=0;saveCu()}else return;vPay();const x=$('#adr');x.focus();x.setSelectionRange(v.length,v.length)}
 function render(){({menu:vMenu,pay:vPay,done:vDone})[st.step]();window.scrollTo(0,0)}
 function vMenu(){
-  const c=st,cats=['ทั้งหมด',...new Set(CFG.menu.map(m=>m.cat))],list=CFG.menu.filter(m=>(c.cat==='ทั้งหมด'||m.cat===c.cat)&&(!c.q||m.name.toLowerCase().includes(c.q.toLowerCase()))),n=c.cart.reduce((s,l)=>s+l.qty,0),sub=sum(c.cart);
+  const c=st,n=c.cart.reduce((s,l)=>s+l.qty,0),sub=sum(c.cart);
   const promo=CFG.freeMin===0?'🔥 โปรคืนนี้! ส่งฟรีทุกโซน ไม่มีขั้นต่ำ ถึง 00:00 น.':(sub>=CFG.freeMin?`🎉 ยอดครบ ${fmt(CFG.freeMin)} ส่งฟรีทุกโซนแล้ว!`:`🛵 สั่งครบ ${fmt(CFG.freeMin)} ส่งฟรีทุกโซน! ${sub?`(อีก ${fmt(CFG.freeMin-sub)})`:''}`);
-  const hl=c.cat==='ทั้งหมด'&&!c.q?`<div class="hl-card" onclick="pick(97)"><div><span class="hl-tag">🔥 เมนูทานเล่นแนะนำ · เลือกราดซอสได้ 6 รส</span><div style="font-weight:700;font-size:16px">🍗 ไก่กรอบทานเล่น</div><div class="mute">ซาวครีม · ดิปชีส · เชดด้า · สไปซี่ชีส · เกาหลี · บาร์บีคิว</div></div><button class="hl-btn" type="button">฿49 +</button></div>`:'';
   $('#app').innerHTML=`<div class="promo-bar"><span>${promo}</span></div>
   <div class="search-box"><span>🔍</span><input placeholder="ค้นหาเมนูอาหาร..." value="${esc(c.q)}" oninput="st.q=this.value;vMenuOnly()"></div>
-  <div class="cats">${cats.map(x=>`<button class="${c.cat===x?'on':''}" onclick="st.cat='${esc(x)}';render()">${esc(x)}</button>`).join('')}</div>
-  ${hl}<div id="grid-wrap">${renderGrid(list)}</div>
+  <div class="sticky-cats"><div class="cats">${CATS.map(x=>`<button class="${c.cat===x?'on':''}" onclick="st.cat='${esc(x)}';render()">${esc(x)}</button>`).join('')}</div></div>
+  <div id="menu-body">${buildMenuBody()}</div>
   ${n?`<div class="bar-wrap"><div class="bar" onclick="st.step='pay';render()"><span class="bar-cnt">${n} รายการ</span><span>ดูตะกร้า · ${fmt(sub+fee())} →</span></div></div>`:''}`;
 }
-function vMenuOnly(){const c=st,list=CFG.menu.filter(m=>(c.cat==='ทั้งหมด'||m.cat===c.cat)&&(!c.q||m.name.toLowerCase().includes(c.q.toLowerCase())));$('#grid-wrap').innerHTML=renderGrid(list)}
+function vMenuOnly(){$('#menu-body').innerHTML=buildMenuBody()}
+function buildMenuBody(){
+  const c=st,q=c.q.trim().toLowerCase();
+  if(q){
+    const hit=CFG.menu.filter(m=>m.name.toLowerCase().includes(q)||(m.desc||'').toLowerCase().includes(q));
+    return hit.length?`<div class="list-wrap">${hit.map(renderRow).join('')}</div>`:`<div class="panel" style="text-align:center;padding:30px">ไม่พบเมนูที่ค้นหา</div>`;
+  }
+  const hl=`<div class="hl-card" onclick="pick(97)"><div><span class="hl-tag">🔥 เมนูทานเล่นแนะนำ · เลือกซอสได้ 6 รส</span><div style="font-weight:700;font-size:16px">🍗 ไก่กรอบทานเล่น</div><div class="mute">ซาวครีม · ดิปชีส · เชดด้า · สไปซี่ชีส · เกาหลี · บาร์บีคิว</div></div><button class="hl-btn" type="button">฿49 +</button></div>`;
+  if(c.cat==='🔥 ขายดี'){
+    return `${hl}<div class="sec-hd"><span>🔥 ขายดี สั่งเลย</span><span class="sub">4 เมนูฮิต</span></div>${renderGrid(CFG.menu.filter(m=>m.hot))}`;
+  }
+  if(c.cat!=='ทั้งหมด'){
+    return `<div class="sec-hd"><span>${esc(c.cat)}</span></div><div class="list-wrap">${CFG.menu.filter(m=>m.cat===c.cat).map(renderRow).join('')}</div>`;
+  }
+  const hot=CFG.menu.filter(m=>m.hot);
+  const groups=['🍗 ไก่/ซอส','🌶️ กะเพรา/หมู','🥚 ไข่/ทานเล่น'];
+  return `${hl}
+  <div class="sec-hd"><span>🔥 ขายดี สั่งเลย</span><span class="sub">กดสั่งด่วน</span></div>
+  ${renderGrid(hot)}
+  ${groups.map(g=>{
+    const items=CFG.menu.filter(m=>m.cat===g);
+    return `<div class="sec-hd"><span>${esc(g)}</span><span class="sub">${items.length} เมนู</span></div><div class="list-wrap">${items.map(renderRow).join('')}</div>`;
+  }).join('')}`;
+}
 function renderGrid(list){
-  if(!list.length)return`<div class="panel" style="text-align:center;padding:30px">ไม่พบเมนูที่ค้นหา</div>`;
   return`<div class="grid">${list.map(m=>`<div class="card ${m.sold?'sold':''}" onclick="${m.sold?'toast(\'เมนูนี้หมดชั่วคราวครับ\')':`pick(${m.id})`}">
     <div class="thumb">${m.img?`<img src="${esc(m.img)}" alt="${esc(m.name)}" loading="lazy" data-i="${m.icon||'🍛'}" onerror="this.outerHTML='<span class=ph>'+this.dataset.i+'</span>'">`:`<span class="ph">${m.icon||'🍛'}</span>`}${m.badge?`<span class="badge ${m.badge.includes('ใหม่')?'new':'hot'}">${esc(m.badge)}</span>`:''}${m.sold?`<span class="badge sold">หมด</span>`:''}</div>
     <div class="cbody"><div class="cname">${esc(m.name)}</div><div class="cfoot"><span class="price">${fmt(m.price)}</span>${m.sold?'':'<button class="add-mini" type="button">+</button>'}</div></div>
   </div>`).join('')}</div>`;
 }
-function pick(id){const m=CFG.menu.find(x=>x.id===id);st.pk={id,qty:1,ex:0,sp:m.spice?'เผ็ดปกติ':'',sc:m.sauces?SAUCES[0]:'',sel:[]};drawPick()}
+function renderRow(m){
+  const b=m.badge?`<span class="lbadge ${m.badge.includes('ใหม่')?'':'hot'}">${esc(m.badge)}</span> `:'';
+  const th=m.img?`<div class="lthumb"><img src="${esc(m.img)}" alt="${esc(m.name)}" loading="lazy" onerror="this.parentNode.textContent='${m.icon||'🍛'}'"></div>`:`<div class="lthumb">${m.icon||'🍛'}</div>`;
+  return`<div class="lrow" onclick="pick(${m.id})"><div class="linfo">${b}<div class="lname">${esc(m.name)}</div>${m.desc?`<div class="ldesc">${esc(m.desc)}</div>`:''}<div class="price" style="margin-top:3px">${fmt(m.price)}</div></div><div class="lright">${th}<button class="add-mini" type="button">+</button></div></div>`;
+}
+function pick(id){const m=CFG.menu.find(x=>x.id===id);st.pk={id,qty:1,ex:0,sp:m.spice?'เผ็ดปกติ':'',sc:m.sauces?(id===97?SAUCES_SNACK[0]:SAUCES_RICE[0]):'',sel:[]};drawPick()}
 function drawPick(){
   const p=st.pk,m=CFG.menu.find(x=>x.id===p.id),o=optsOf(m.opts),unit=m.price+(p.ex?10:0)+p.sel.reduce((s,i)=>s+o[i][1],0);
+  const sList=m.id===97?SAUCES_SNACK:SAUCES_RICE;
   modal(`<div class="sheet"><div style="display:flex;justify-content:space-between;align-items:start;gap:10px"><div><h3 style="margin:0 0 2px">${esc(m.name)}</h3><div class="price">${fmt(m.price)}</div></div><button onclick="modal('')" style="border-radius:99px;padding:4px 10px">✕</button></div>
   ${m.noExtra?'':`<div class="opt-group"><div class="opt-title"><span>ปริมาณ</span><span class="mute">เลือก 1 ข้อ</span></div><div class="pills"><button class="${!p.ex?'on':''}" onclick="st.pk.ex=0;drawPick()">ธรรมดา</button><button class="${p.ex?'on':''}" onclick="st.pk.ex=1;drawPick()">พิเศษ +10฿</button></div></div>`}
-  ${m.sauces?`<div class="opt-group"><div class="opt-title"><span>เลือกรสชาติซอส</span><span class="mute">เลือก 1 ข้อ</span></div><div class="pills">${SAUCES.map(s=>`<button class="${p.sc===s?'on':''}" onclick="st.pk.sc='${s}';drawPick()">${s}</button>`).join('')}</div></div>`:''}
+  ${m.sauces?`<div class="opt-group"><div class="opt-title"><span>เลือกรสชาติซอส</span><span class="mute">เลือก 1 ข้อ</span></div><div class="pills">${sList.map(s=>`<button class="${p.sc===s?'on':''}" onclick="st.pk.sc='${s}';drawPick()">${s}</button>`).join('')}</div></div>`:''}
   ${m.spice?`<div class="opt-group"><div class="opt-title"><span>ระดับความเผ็ด</span><span class="mute">เลือก 1 ข้อ</span></div><div class="pills">${SPICES.map(s=>`<button class="${p.sp===s?'on':''}" onclick="st.pk.sp='${s}';drawPick()">${s}</button>`).join('')}</div></div>`:''}
   ${o.length?`<div class="opt-group"><div class="opt-title"><span>ท็อปปิ้งเพิ่มเติม</span><span class="mute">เลือกได้หลายข้อ</span></div>${o.map((x,i)=>`<label class="row"><span><input type="checkbox" ${p.sel.includes(i)?'checked':''} onchange="togOpt(${i})" style="width:auto;margin-right:6px">${esc(x[0])}</span><span class="mute">+${x[1]} ฿</span></label>`).join('')}</div>`:''}
   <div class="opt-group"><input id="nt" placeholder="หมายเหตุ เช่น ไม่ใส่ถั่วฝักยาว, แยกพริก" value="${esc($('#nt')?.value||'')}"></div>
